@@ -7,7 +7,7 @@ on:
 jobs: # Create a job
   build:
   smoke:
-  regression:
+  regression: # Check this line
   test: # Defines a job named test
     timeout-minutes: 60
     runs-on: ubuntu-latest # it is the GitHub runner : GitHub creates a temporary Linux VM.i.e "Tests run on GitHub-hosted Ubuntu runners."
