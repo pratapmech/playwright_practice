@@ -1,0 +1,30 @@
+name: Playwright Tests
+on:
+  push:
+    branches: [ main, master ] # Runs when Code is pushed to main or master
+  pull_request:
+    branches: [ main, master ] # Runs when A Pull Request is created against main or master
+jobs: # Create a job
+  build:
+  smoke:
+  regression:
+  test: # Defines a job named test
+    timeout-minutes: 60
+    runs-on: ubuntu-latest # it is the GitHub runner : GitHub creates a temporary Linux VM.i.e "Tests run on GitHub-hosted Ubuntu runners."
+    steps:
+    - uses: actions/checkout@v4 # it means Checkout source code : which is Equivalent to git clone <repo> , Without this step, the runner has no code.
+    - uses: actions/setup-node@v4 # Installs the latest Node LTS version.
+      with:
+        node-version: lts/* # Installs the latest Node LTS version.
+    - name: Install dependencies # it will install the dependencies
+      run: npm ci # npm install → may update package-lock.json , npm ci      → installs exactly what's locked
+    - name: Install Playwright Browsers # Install Playwright browsers
+      run: npx playwright install --with-deps # Install Playwright browsers
+    - name: Run Playwright tests # Run tests
+      run: npx playwright test # Run tests
+    - uses: actions/upload-artifact@v4 # Upload report : Stores the Playwright HTML report.
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30
